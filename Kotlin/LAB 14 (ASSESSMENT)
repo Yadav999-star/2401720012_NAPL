@@ -1,0 +1,59 @@
+fun main() {
+
+    val list = listOf(10, 20, 30)
+    println("Read-only List: $list")
+    println("Contains 20: ${list.contains(20)}")
+
+    val mList = mutableListOf(10, 20, 30)
+    mList.add(40)
+    mList.remove(10)
+    println("Mutable List: $mList")
+
+    val set = setOf(1, 2, 3)
+    println("Read-only Set: $set")
+    println("Contains 2: ${set.contains(2)}")
+
+    val mSet = mutableSetOf(1, 2, 3)
+    mSet.add(4)
+    mSet.remove(1)
+    println("Mutable Set: $mSet")
+
+    val map = mapOf(1 to "A", 2 to "B")
+    println("Read-only Map: $map")
+    println("Value of 1: ${map.get(1)}")
+
+    val mMap = mutableMapOf(1 to "A", 2 to "B")
+    mMap.put(3, "C")
+    mMap.remove(1)
+    println("Mutable Map: $mMap")
+}
+
+
+-----------------------------------------------------------------------------------
+
+part 2 : 
+
+fun main() {
+
+    var name: String = "Rahul"
+    var name2: String? = null
+
+    println("Non-nullable name: $name")
+    println("Nullable name: $name2")
+
+    // Safe call operator
+    println(name2?.length)
+
+    // Elvis operator
+    val result = name2 ?: "Default Name"
+    println(result)
+
+    // Not-null assertion operator
+    try {
+        println(name2!!.length)
+    } catch (e: NullPointerException) {
+        println("Null value exception caught")
+    }
+}
+
+
