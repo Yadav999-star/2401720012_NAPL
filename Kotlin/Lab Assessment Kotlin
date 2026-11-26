@@ -1,0 +1,40 @@
+class Student(val name: String, val email: String?) {
+    var course: String? = null
+}
+
+// Extension Functions
+fun Student.isRegistered() = course != null
+fun Student.displayName() = "$name (${email ?: "No email"})"
+
+// DSL
+class Report {
+    fun title(t: String) = println("=== $t ===")
+    fun line(s: String) = println(s)
+}
+fun report(block: Report.() -> Unit) {
+    Report().block()
+}
+
+fun main() {
+    val s1 = Student("Ankit", null).apply { course = "Kotlin" }
+    val s2 = Student("Sidharth", "sid@gmail.com").apply { course = "Java" }
+    val s3 = Student("Kartik", null).apply { course = "Kotlin" }
+    val list = listOf(s1, s2, s3)
+
+    //map, filter, reduce, groupBy
+    println(list.map { it.name })
+    println(list.filter { it.course == "Kotlin" }.map { it.name })
+    println(list.map { it.name.length }.reduce { a, b -> a + b })
+    println(list.groupBy { it.course })
+
+    //extension functions
+    println(s1.displayName() + " Registered: " + s1.isRegistered())
+    println(s2.displayName() + " Registered: " + s2.isRegistered())
+
+    // DSL
+    report {
+        title("Student Report")
+        line("Total: ${list.size}")
+        line("Kotlin: ${list.filter { it.course == "Kotlin" }.size}")
+    }
+}
